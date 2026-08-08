@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="EduQuest - aplikasi belajar interaktif untuk pelajar.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>EduQuest - Belajar Jadi Petualangan</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icon.svg" alt="EduQuest">
+      <div><strong>EduQuest</strong><small>Belajar jadi petualangan!</small></div>
+    </div>
+    <button id="installBtn" class="install-btn hidden">Pasang App</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="badge">🎯 Tantangan hari ini</span>
+        <h1>Naik level dengan ilmu!</h1>
+        <p>Selesaikan misi belajar, kumpulkan XP, dan buka pencapaian baru.</p>
+      </div>
+      <div class="level-card">
+        <span>Level</span><b id="level">1</b>
+        <div class="progress"><i id="xpBar"></i></div>
+        <small><span id="xp">0</span> / 100 XP</small>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-page="home">🏠 Beranda</button>
+      <button class="tab" data-page="materi">📚 Materi</button>
+      <button class="tab" data-page="kuis">🧠 Kuis</button>
+      <button class="tab" data-page="profil">🏆 Profil</button>
+    </nav>
+
+    <section id="home" class="page active">
+      <div class="section-title"><h2>Misi belajar</h2><span id="streak">🔥 0 hari</span></div>
+      <div class="mission-grid">
+        <article class="mission">
+          <div class="mission-icon">📖</div><h3>Baca Materi</h3>
+          <p>Pelajari satu materi singkat hari ini.</p>
+          <button class="primary" data-go="materi">Mulai +10 XP</button>
+        </article>
+        <article class="mission">
+          <div class="mission-icon">🧠</div><h3>Kerjakan Kuis</h3>
+          <p>Uji pemahamanmu dengan 5 soal.</p>
+          <button class="primary" data-go="kuis">Mulai +25 XP</button>
+        </article>
+        <article class="mission">
+          <div class="mission-icon">💡</div><h3>Target Harian</h3>
+          <p>Belajar minimal 15 menit hari ini.</p>
+          <button id="targetBtn" class="secondary">Tandai selesai</button>
+        </article>
+      </div>
+
+      <div class="tip">
+        <span>💡</span>
+        <div><strong>Tips belajar</strong><p>Belajar 25 menit, istirahat 5 menit. Fokus pada satu tujuan kecil setiap sesi.</p></div>
+      </div>
+    </section>
+
+    <section id="materi" class="page">
+      <div class="section-title"><h2>Pilih materi</h2></div>
+      <div class="subject-grid">
+        <button class="subject" data-subject="Matematika">➗<b>Matematika</b><small>Logika & hitungan</small></button>
+        <button class="subject" data-subject="IPA">🔬<b>IPA</b><small>Alam & eksperimen</small></button>
+        <button class="subject" data-subject="Bahasa Indonesia">📘<b>Bahasa Indonesia</b><small>Membaca & menulis</small></button>
+        <button class="subject" data-subject="Informatika">💻<b>Informatika</b><small>Teknologi & algoritma</small></button>
+      </div>
+      <article id="materiBox" class="lesson hidden"></article>
+    </section>
+
+    <section id="kuis" class="page">
+      <div class="section-title"><h2>Kuis cepat</h2><span id="quizCount">Soal 1/5</span></div>
+      <div class="quiz-card">
+        <span class="badge">🧠 Uji kemampuanmu</span>
+        <h3 id="question"></h3>
+        <div id="answers" class="answers"></div>
+        <p id="quizFeedback" class="feedback"></p>
+        <button id="nextBtn" class="primary hidden">Soal berikutnya</button>
+      </div>
+    </section>
+
+    <section id="profil" class="page">
+      <div class="profile-card">
+        <div class="avatar">🎓</div>
+        <h2>Pelajar Hebat</h2>
+        <p>Terus belajar, terus berkembang!</p>
+        <div class="stats">
+          <div><b id="profileXP">0</b><small>Total XP</small></div>
+          <div><b id="profileLevel">1</b><small>Level</small></div>
+          <div><b id="profileStreak">0</b><small>Streak</small></div>
+        </div>
+      </div>
+      <div class="achievement">
+        <h3>🏅 Pencapaian</h3>
+        <p id="achievementText">Selesaikan kuis pertamamu untuk mendapatkan pencapaian.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>EduQuest • Belajar, bermain, berkembang 🚀</footer>
+  <script src="app.js"></script>
+</body>
+</html>
